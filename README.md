@@ -38,6 +38,12 @@ Generate a new Profilator from [the official website](https://profilator.bellisa
 > [!TIP]
 > You can scale up to 3x.
 
+### Color scheme
+
+By default the card follows the viewer's preferred color scheme. When embedded in a page, the SVG can inherit the color scheme of the embedding element.
+
+To keep the same colors in both themes, add `?forceScheme=light` or `?forceScheme=dark` to the image URL. You can combine this with scaling, for example `/api/v1/Bellisario?scale=0.75&forceScheme=light`. Other values use the automatic theme.
+
 ### Other tips
 
 #### Force username letter uppercase

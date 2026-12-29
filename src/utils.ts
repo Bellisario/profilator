@@ -58,28 +58,41 @@ export class TemplateReplacer {
     }
 }
 
-interface ProfileCreator {
+export interface ProfileCreator {
     username: string
     name: string
     image: string
     scale: number
 }
-export function createProfile(template: string, data: ProfileCreator) {
+
+// The original SVG colors are the dark fallback. Only the light overrides need a media query.
+function lightMedia(forceScheme?: string) {
+    if (forceScheme === 'light') return 'all'
+    if (forceScheme === 'dark') return 'not all'
+    return '(prefers-color-scheme: light)'
+}
+
+export function createProfile(
+    template: string,
+    data: ProfileCreator,
+    forceScheme?: string,
+) {
     const replacer = new TemplateReplacer(template)
     const defaultHeight = 200
     const defaultWidth = 150
-    const scale = data.scale
-
-    // @ts-ignore we don't want to include it in our replaced values
-    delete data.scale
+    const { scale, ...values } = data
 
     const height = defaultHeight * scale
     const width = defaultWidth * scale
 
-    Object.keys(data).forEach((key: string) => {
-        //@ts-ignore: Cannot data[key] with key of type string
-        replacer.replace(key, data[key])
-    })
+    replacer.replace('lightMedia', lightMedia(forceScheme))
+    replacer.replace(
+        'imageClass',
+        data.image === PROFILE_IMG ? 'placeholder' : '',
+    )
+    for (const [key, value] of Object.entries(values)) {
+        replacer.replace(key, value)
+    }
     replacer.replace('height', height.toString())
     replacer.replace('width', width.toString())
     return replacer.value
