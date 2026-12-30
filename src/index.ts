@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import * as utils from '#utils'
 import template from '../assets/template.svg'
 import { cache } from 'hono/cache'
@@ -17,6 +17,13 @@ api.use(
     }),
 )
 
+function profileResponse(c: Context, data: utils.ProfileCreator) {
+    const svg = utils.createProfile(template, data, c.req.query('forceScheme'))
+    return new Response(svg, {
+        headers: { 'Content-Type': 'image/svg+xml' },
+    })
+}
+
 api.get('/:username', async (c, next) => {
     const username = c.req.param('username')
     const scale = utils.getScale(c.req.query('scale') ?? '1')
@@ -25,11 +32,7 @@ api.get('/:username', async (c, next) => {
         const dummy = utils.DUMMY_PROFILES_DATA
         if (dummy[username] == undefined) return await next()
 
-        return new Response(utils.createProfile(template, dummy[username]), {
-            headers: {
-                'Content-Type': 'image/svg+xml',
-            },
-        })
+        return profileResponse(c, dummy[username])
     }
 
     const { name, err } = await utils.getUserName(username)
@@ -38,32 +41,13 @@ api.get('/:username', async (c, next) => {
     const image = await utils.getImageBase64(username, scale)
     if (!image) return await next()
 
-    return new Response(
-        utils.createProfile(template, {
-            username,
-            name,
-            scale,
-            image,
-        }),
-        {
-            headers: {
-                'Content-Type': 'image/svg+xml',
-            },
-        },
-    )
+    return profileResponse(c, { username, name, scale, image })
 })
 
 api.use(async (c, next) => {
     // prevent GitHub's "Camo" and images load from 404 error (or content fails to load)
     if (utils.isGitHubCamoBot(c) || !utils.acceptsHTML(c)) {
-        return new Response(
-            utils.createProfile(template, utils.DUMMY_PROFILES_DATA['@404']!),
-            {
-                headers: {
-                    'Content-Type': 'image/svg+xml',
-                },
-            },
-        )
+        return profileResponse(c, utils.DUMMY_PROFILES_DATA['@404']!)
     }
 
     return await next()

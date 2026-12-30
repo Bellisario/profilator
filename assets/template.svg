@@ -1,11 +1,19 @@
 <svg width="{{width}}" height="{{height}}" viewBox="0 0 150 200" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+@media {{lightMedia}} {
+    #container { fill: #fff; }
+    #container, #image_stroke { stroke: #d0d7de; }
+    #info text { fill: #1f2328; }
+    #image.placeholder { filter: brightness(0.35); }
+}
+</style>
 <rect id="container" x="0.75" y="0.75" width="148.5" height="198.5" rx="14.25" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
 <g id="masked_image">
 <mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="25" y="12" width="100" height="100">
 <circle id="mask" cx="75" cy="62" r="49.25" fill="black" stroke="black" stroke-width="1.5"/>
 </mask>
 <g mask="url(#mask0_0_1)">
-<rect id="image" x="25" y="12" width="100" height="100" fill="url(#pattern0)"/>
+<rect id="image" class="{{imageClass}}" x="25" y="12" width="100" height="100" fill="url(#pattern0)"/>
 </g>
 </g>
 <g id="info">
