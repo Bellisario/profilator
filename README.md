@@ -1,14 +1,10 @@
-<p align="center"><img src="https://profilator.bellisario.tk/api/v1/@profilator" align="center"></img></center>
+<p align="center"><img src="https://profilator.51734173.xyz/api/v1/@profilator" align="center"></img></center>
 <p></p>
 <h1 align="center">GitHub Profilator</h1>
 
-> [!WARNING]
-> The old Deno API has been deprecated and will stop working soon (see [Deno Deploy Classic shutdown](https://docs.deno.com/deploy/classic/)).\
-> Please update to the new API endpoint as soon as possible.
-
 _Add GitHub profiles to Markdown in a snap_
 
-**Official instance:** [profilator.bellisario.tk](https://profilator.bellisario.tk/)
+**Official instance:** [profilator.51734173.xyz](https://profilator.51734173.xyz)
 
 > Are you using GitHub Profilator? Let us know [on this discussion](https://github.com/Bellisario/profilator/discussions/1)! :rocket:
 
@@ -16,12 +12,12 @@ _Add GitHub profiles to Markdown in a snap_
 
 | Profile                                                                                                         | Smooth Error                                                                                  |
 | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario)](https://github.com/Bellisario) | [![@404's Profilator](https://profilator.bellisario.tk/api/v1/@404)](https://github.com/@404) |
+| [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario)](https://github.com/Bellisario) | [![@404's Profilator](https://profilator.51734173.xyz/api/v1/@404)](https://github.com/@404) |
 
 You can also customize the scale of the Profilator (there are no step scaling limits, _ex. you can also scale 0.67x_)
 | 1x scale | 0.75x scale | 0.5x scale |
 | ---- | ---- | ---- |
-| [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario)](https://github.com/Bellisario) | [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario?scale=0.75)](https://github.com/Bellisario) | [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario?scale=0.5)](https://github.com/Bellisario)
+| [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario)](https://github.com/Bellisario) | [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario?scale=0.75)](https://github.com/Bellisario) | [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario?scale=0.5)](https://github.com/Bellisario)
 
 > [!NOTE]
 > Scale is limited to 0.5x for visibility reasons.
@@ -31,8 +27,8 @@ You can also customize the scale of the Profilator (there are no step scaling li
 Generate a new Profilator from [the official website](https://profilator.bellisario.tk/) and while updating the markdown change it like this:
 
 ```diff
-+ [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario?scale=0.75)](https://github.com/Bellisario)
-- [![Bellisario's Profilator](https://profilator.bellisario.tk/api/v1/Bellisario)](https://github.com/Bellisario)
++ [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario?scale=0.75)](https://github.com/Bellisario)
+- [![Bellisario's Profilator](https://profilator.51734173.xyz/api/v1/Bellisario)](https://github.com/Bellisario)
 ```
 
 > [!TIP]
@@ -53,7 +49,7 @@ See the example below:
 
 | lowercase                                                                                                    | forced uppercase                                                                                             |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| [![jamesbond's Profilator](https://profilator.bellisario.tk/api/v1/jamesbond)](https://github.com/jamesbond) | [![JamesBond's Profilator](https://profilator.bellisario.tk/api/v1/JamesBond)](https://github.com/JamesBond) |
+| [![jamesbond's Profilator](https://profilator.51734173.xyz/api/v1/jamesbond)](https://github.com/jamesbond) | [![JamesBond's Profilator](https://profilator.51734173.xyz/api/v1/JamesBond)](https://github.com/JamesBond) |
 
 ## How it works
 
